@@ -1,0 +1,8 @@
+---
+vector_version: "0.64.0"
+vector_config_path: "/etc/vector/vector.yaml"
+
+clickhouse_host: "89.169.134.123"
+
+lighthouse_port: 3000
+lighthouse_host: "89.169.154.34"

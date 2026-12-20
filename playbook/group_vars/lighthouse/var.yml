@@ -1,0 +1,6 @@
+repo_lighthouse: "https://github.com/VKCOM/lighthouse.git"
+path_to_repo: "/var/www/lighthouse"
+
+lighthouse_host: "89.169.154.34"
+lighthouse_port: 3000
+lighthouse_access_log_name: lighthouse_access
