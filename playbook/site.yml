@@ -26,10 +26,11 @@
       ansible.builtin.apt:
         update_cache: true
 
-    - name: Install clickhouse packages using dpkg
-      ansible.builtin.command:
-        cmd: "dpkg -i /tmp/{{ item }}-{{ clickhouse_version }}_amd64.deb"
+    - name: Install clickhouse packages
+      ansible.builtin.apt:
+        deb: "/tmp/{{ item }}-{{ clickhouse_version }}_amd64.deb"
       with_items: "{{ clickhouse_packages }}"
+      when: not ansible_check_mode
       notify: Start clickhouse service
       tags:
         - clickhouse
@@ -68,6 +69,7 @@
       ansible.builtin.service:
         name: vector
         state: restarted
+      when: not ansible_check_mode
       tags:
         - vector
         - restartservice
@@ -87,9 +89,9 @@
         update_cache: true
 
     - name: Install vector
-      ansible.builtin.command:
-        cmd: "dpkg -i /tmp/vector-{{ vector_version }}.deb"
-      changed_when: false
+      ansible.builtin.apt:
+        deb: "/tmp/vector-{{ vector_version }}.deb"
+      when: not ansible_check_mode
       tags:
         - vector
         - distr
@@ -108,7 +110,7 @@
       ansible.builtin.meta: flush_handlers
       tags:
         - vector
-        - restart service
+        - restartservice
 
 - name: Install Lighthouse
   hosts: lighthouse
@@ -118,8 +120,9 @@
       ansible.builtin.service:
         name: nginx
         state: restarted
+      when: not ansible_check_mode
       tags:
-        - restart service
+        - restartservice
         - nginx
 
   pre_tasks:
@@ -127,8 +130,6 @@
       become: true
       ansible.builtin.apt:
         update_cache: true
-      tags:
-        - update
 
     - name: Install Nginx
       become: true
@@ -145,6 +146,7 @@
         name: nginx
         state: started
         enabled: true
+      when: not ansible_check_mode
       tags:
         - service
         - nginx
